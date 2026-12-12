@@ -26,4 +26,12 @@ for f in android/app/build.gradle.kts android/app/build.gradle; do
   fi
 done
 
+# Align every plugin's compileSdk with the app (see the script for why).
+cp android_overrides/compile_sdk.gradle android/compile_sdk.gradle
+if [ -f android/build.gradle.kts ]; then
+  printf '\napply(from = "compile_sdk.gradle")\n' >> android/build.gradle.kts
+else
+  printf '\napply from: "compile_sdk.gradle"\n' >> android/build.gradle
+fi
+
 echo "Android project ready. Next: flutter pub get && flutter run"
