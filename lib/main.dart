@@ -10,6 +10,7 @@ import 'core/config/app_config.dart';
 import 'core/design/app_icons.dart';
 import 'core/design/theme.dart';
 import 'firebase_options.dart';
+import 'presentation/screens/splash/splash_screen.dart';
 import 'presentation/widgets/state_views.dart';
 
 Future<void> main() async {
@@ -48,13 +49,16 @@ class _FirebaseSetupApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildCamTheme(Brightness.dark),
-      home: Scaffold(
-        body: SafeArea(
-          child: StateView(
-            icon: AppIcons.warning,
-            title: 'Firebase is not configured',
-            message:
-                'Run `flutterfire configure` to connect this build to your Firebase project, then rebuild. See docs/FIREBASE_SETUP.md.\n\n$details',
+      home: SplashHost(
+        ready: true,
+        child: Scaffold(
+          body: SafeArea(
+            child: StateView(
+              icon: AppIcons.warning,
+              title: 'Firebase is not configured',
+              message:
+                  'Run `flutterfire configure` to connect this build to your Firebase project, then rebuild. See docs/FIREBASE_SETUP.md.\n\n$details',
+            ),
           ),
         ),
       ),

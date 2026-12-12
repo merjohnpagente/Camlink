@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same colour as the in-app splash, so launch to brand is seamless. -->
+    <color name="camlink_launch">#101110</color>
+    <color name="launcher_background">#101110</color>
+</resources>

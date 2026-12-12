@@ -10,9 +10,13 @@ rm -f test/widget_test.dart
 
 MANIFEST=android/app/src/main/AndroidManifest.xml
 KOTLIN_DIR=android/app/src/main/kotlin/com/camlink/camlink
+RES_DIR=android/app/src/main/res
 mkdir -p "$KOTLIN_DIR"
 cp android_overrides/AndroidManifest.xml "$MANIFEST"
 cp android_overrides/MainActivity.kt "$KOTLIN_DIR/MainActivity.kt"
+
+# Launch theme, splash background and adaptive icon (Android 12+ system splash).
+cp -R android_overrides/res/. "$RES_DIR/"
 
 # WebRTC + foreground service need minSdk 24.
 for f in android/app/build.gradle.kts android/app/build.gradle; do

@@ -21,6 +21,7 @@ import 'data/services/permission_service.dart';
 import 'presentation/screens/auth/auth_screen.dart';
 import 'presentation/screens/auth/onboarding_screen.dart';
 import 'presentation/screens/shell/main_shell.dart';
+import 'presentation/screens/splash/splash_screen.dart';
 import 'presentation/state/activity_controller.dart';
 import 'presentation/state/auth_controller.dart';
 import 'presentation/state/camera_mode_controller.dart';
@@ -134,6 +135,10 @@ class _RootGateState extends State<_RootGate> {
     } else {
       child = const AuthScreen(key: ValueKey('auth'));
     }
-    return AnimatedSwitcher(duration: const Duration(milliseconds: 200), child: child);
+    return SplashHost(
+      ready: auth.initialised,
+      child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200), child: child),
+    );
   }
 }

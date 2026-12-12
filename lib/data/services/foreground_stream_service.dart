@@ -40,10 +40,8 @@ class ForegroundStreamService {
     } else {
       result = await FlutterForegroundTask.startService(
         serviceId: _serviceId,
-        serviceTypes: [
-          ForegroundServiceTypes.camera,
-          ForegroundServiceTypes.microphone,
-        ],
+        // v8 reads the types (camera|microphone) from the manifest service
+        // entry and calls startForeground with FOREGROUND_SERVICE_TYPE_MANIFEST.
         notificationTitle: 'CamLink is streaming',
         notificationText: 'Camera and microphone are active on this phone.',
       );
