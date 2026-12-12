@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="CamLink">
+  <rect width="1024" height="1024" rx="224" fill="#101110"/>
+  <g fill="none" stroke="#F4F5F2" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M272 392V272H392"/>
+    <path d="M632 272H752V392"/>
+    <path d="M752 632V752H632"/>
+    <path d="M392 752H272V632"/>
+  </g>
+  <circle cx="512" cy="512" r="38" fill="#B5D98B"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="A camera phone and a viewer phone connected peer-to-peer">
+  <rect width="880" height="360" rx="24" fill="#101110"/>
+
+  <circle cx="440" cy="180" r="250" fill="none" stroke="#2B2E2A" stroke-opacity=".7"/>
+  <circle cx="440" cy="180" r="170" fill="none" stroke="#2B2E2A" stroke-opacity=".5"/>
+
+  <!-- link between the phones -->
+  <line x1="268" y1="180" x2="612" y2="180" stroke="#2B2E2A" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <circle cx="440" cy="180" r="24" fill="#191B19" stroke="#2B2E2A" stroke-width="1.5"/>
+  <g fill="none" stroke="#B5D98B" stroke-width="1.6" stroke-linecap="round">
+    <rect x="432" y="178" width="16" height="13" rx="3"/>
+    <path d="M435 178v-4a5 5 0 0 1 10 0v4"/>
+  </g>
+
+  <!-- camera phone -->
+  <g>
+    <rect x="118" y="40" width="150" height="280" rx="26" fill="#191B19" stroke="#2B2E2A" stroke-width="1.5"/>
+    <rect x="128" y="50" width="130" height="260" rx="18" fill="#101110"/>
+    <rect x="138" y="58" width="52" height="20" rx="10" fill="#191B19" stroke="#2B2E2A"/>
+    <circle cx="148" cy="68" r="3" fill="#B5D98B"/>
+    <text x="156" y="71.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8" letter-spacing="1" fill="#B5D98B">LIVE</text>
+    <g fill="none" stroke="#F4F5F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M161 132v-14h14"/>
+      <path d="M211 118h14v14"/>
+      <path d="M225 168v14h-14"/>
+      <path d="M175 182h-14v-14"/>
+    </g>
+    <circle cx="193" cy="150" r="4" fill="#B5D98B"/>
+    <text x="193" y="286" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2" fill="#969B94">CAMERA</text>
+  </g>
+
+  <!-- viewer phone -->
+  <g>
+    <rect x="612" y="40" width="150" height="280" rx="26" fill="#191B19" stroke="#2B2E2A" stroke-width="1.5"/>
+    <rect x="622" y="50" width="130" height="260" rx="18" fill="#101110"/>
+    <circle cx="687" cy="145" r="30" fill="none" stroke="#B5D98B" stroke-width="2"/>
+    <path d="M680 133v24l20-12z" fill="#B5D98B"/>
+    <g fill="#B5D98B">
+      <rect x="716" y="60" width="3" height="6" rx="1"/>
+      <rect x="721" y="57" width="3" height="9" rx="1"/>
+      <rect x="726" y="54" width="3" height="12" rx="1"/>
+    </g>
+    <text x="687" y="286" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2" fill="#969B94">VIEWER</text>
+  </g>
+
+  <text x="440" y="340" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2.5" fill="#686E67">PEER-TO-PEER · APPROVED VIEWERS ONLY</text>
+</svg>
