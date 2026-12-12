@@ -17,7 +17,7 @@ dependencies:
   firebase_messaging: ^15.2.0
 
   # Real-time audio / video
-  flutter_webrtc: ^0.12.12
+  flutter_webrtc: ^1.7.0
 
   # Pairing
   qr_flutter: ^4.1.0
