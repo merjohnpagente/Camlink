@@ -1,0 +1,9 @@
+services:
+  coturn:
+    image: coturn/coturn:latest
+    container_name: camlink-coturn
+    restart: unless-stopped
+    network_mode: host   # TURN needs the real network interface and port range
+    volumes:
+      - ./turnserver.local.conf:/etc/coturn/turnserver.conf:ro
+    command: ["-c", "/etc/coturn/turnserver.conf"]
