@@ -33,7 +33,7 @@ dependencies:
 
   # Recording playback + thumbnails
   video_player: ^2.9.2
-  video_thumbnail: ^0.5.3
+  fc_native_video_thumbnail: ^4.0.0
 
   # UI / state
   provider: ^6.1.2

@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fc_native_video_thumbnail/fc_native_video_thumbnail.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
 
 import '../../domain/models/recording_item.dart';
 
@@ -54,13 +54,15 @@ class RecordingRepository {
     try {
       final thumbs = await _thumbsDir();
       final name = item.videoPath.split('/').last;
-      return await VideoThumbnail.thumbnailFile(
-        video: item.videoPath,
-        thumbnailPath: '${thumbs.path}/$name.jpg',
-        imageFormat: ImageFormat.JPEG,
-        maxWidth: 480,
+      final dest = '${thumbs.path}/$name.jpg';
+      final ok = await FcNativeVideoThumbnail().saveThumbnailToFile(
+        srcFile: item.videoPath,
+        destFile: dest,
+        width: 480,
+        height: 480,
         quality: 70,
       );
+      return ok ? dest : null;
     } catch (_) {
       return null;
     }
