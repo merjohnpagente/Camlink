@@ -54,7 +54,7 @@ class AuthController extends ChangeNotifier {
       await action();
       return true;
     } catch (e) {
-      error = AuthRepository.messageFor(e);
+      error = AuthRepository.isCancelled(e) ? null : AuthRepository.messageFor(e);
       return false;
     } finally {
       busy = false;
@@ -64,6 +64,8 @@ class AuthController extends ChangeNotifier {
 
   Future<bool> signIn(String email, String password) =>
       _run(() => _repo.signIn(email, password));
+
+  Future<bool> signInWithGoogle() => _run(_repo.signInWithGoogle);
 
   Future<bool> register(String name, String email, String password) =>
       _run(() => _repo.register(name: name, email: email, password: password));

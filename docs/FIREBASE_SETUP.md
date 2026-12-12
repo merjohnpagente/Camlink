@@ -6,7 +6,8 @@ CamLink uses Firebase for **Authentication**, **Firestore** (camera registry, pa
 
 1. Open <https://console.firebase.google.com> → **Add project** (Analytics optional).
 2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable.**
-3. **Build → Firestore Database → Create database** (production mode, any region near you).
+3. **Authentication → Sign-in method → Google → Enable** (pick a support email, **Save**). This turns on "Continue with Google". No SHA-1 is needed because the app uses Firebase's browser sign-in flow.
+4. **Build → Firestore Database → Create database** (production mode, any region near you).
 
 ## 2. Deploy the security rules
 

@@ -28,6 +28,23 @@ class AuthRepository {
     await _touchProfile();
   }
 
+  /// "Continue with Google" through Firebase's browser flow. It needs no SHA-1
+  /// fingerprint, so it keeps working with CI debug-signed APKs.
+  Future<void> signInWithGoogle() async {
+    final provider = GoogleAuthProvider()
+      ..addScope('email')
+      ..setCustomParameters({'prompt': 'select_account'});
+    await _auth.signInWithProvider(provider);
+    await _touchProfile();
+  }
+
+  /// True when the user simply closed the Google sign-in window.
+  static bool isCancelled(Object e) =>
+      e is FirebaseAuthException &&
+      (e.code == 'canceled' ||
+          e.code == 'web-context-canceled' ||
+          e.code == 'popup-closed-by-user');
+
   Future<void> sendPasswordReset(String email) =>
       _auth.sendPasswordResetEmail(email: email.trim());
 
@@ -80,6 +97,10 @@ class AuthRepository {
           return 'Please sign in again to continue.';
         case 'network-request-failed':
           return 'No network connection. Check your internet and try again.';
+        case 'account-exists-with-different-credential':
+          return 'This email already uses another sign-in method. Sign in with your password instead.';
+        case 'operation-not-allowed':
+          return 'Google sign-in is not enabled yet in the Firebase console.';
         case 'too-many-requests':
           return 'Too many attempts. Please wait a moment and try again.';
         default:

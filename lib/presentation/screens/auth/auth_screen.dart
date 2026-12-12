@@ -173,6 +173,28 @@ class _AuthScreenState extends State<AuthScreen> {
                   loading: auth.busy,
                   onPressed: _submit,
                 ),
+                const SizedBox(height: Space.m),
+                Row(
+                  children: [
+                    const Expanded(child: Divider()),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Space.m),
+                      child: Text('or', style: context.text.bodySmall),
+                    ),
+                    const Expanded(child: Divider()),
+                  ],
+                ),
+                const SizedBox(height: Space.m),
+                ClButton(
+                  label: 'Continue with Google',
+                  kind: ClButtonKind.secondary,
+                  onPressed: auth.busy
+                      ? null
+                      : () {
+                          FocusScope.of(context).unfocus();
+                          context.read<AuthController>().signInWithGoogle();
+                        },
+                ),
                 const SizedBox(height: Space.l),
                 Center(
                   child: ClButton(
