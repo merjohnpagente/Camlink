@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/design/tokens.dart';
 
@@ -99,10 +100,20 @@ class _SplashHostState extends State<SplashHost>
         ExcludeSemantics(excluding: !_done, child: widget.child),
         if (!_done)
           AbsorbPointer(
-            child: _SplashLayer(
-              enter: _enter,
-              exit: _exit,
-              reduceMotion: _reduceMotion,
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              // Light icons stay readable on the dark brand frame.
+              value: SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: Brightness.light,
+                statusBarBrightness: Brightness.dark,
+                systemNavigationBarColor: CamColors.dark.background,
+                systemNavigationBarIconBrightness: Brightness.light,
+              ),
+              child: _SplashLayer(
+                enter: _enter,
+                exit: _exit,
+                reduceMotion: _reduceMotion,
+              ),
             ),
           ),
       ],
@@ -279,7 +290,7 @@ class _Wordmark extends StatelessWidget {
           ),
         );
       },
-      child: const Text(
+      child: Text(
         'CamLink',
         textScaler: TextScaler.noScaling,
         style: TextStyle(
@@ -304,11 +315,10 @@ class _ViewfinderPainter extends CustomPainter {
   /// 0 = focus dot hidden, 1 = settled.
   final double dot;
 
-  static const _bracket = CamColors.dark.textPrimary;
-  static const _accent = CamColors.dark.accent;
-
   @override
   void paint(Canvas canvas, Size size) {
+    final bracket = CamColors.dark.textPrimary;
+    final accentColor = CamColors.dark.accent;
     final rect = Rect.fromCenter(
       center: size.center(Offset.zero),
       width: 92,
@@ -338,7 +348,7 @@ class _ViewfinderPainter extends CustomPainter {
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..color = _bracket;
+      ..color = bracket;
 
     for (final corner in corners) {
       for (final metric in corner.computeMetrics()) {
@@ -353,7 +363,7 @@ class _ViewfinderPainter extends CustomPainter {
     canvas.drawCircle(
       size.center(Offset.zero),
       3.8 * (0.6 + 0.4 * dot),
-      Paint()..color = _accent.withAlpha((255 * dot).round()),
+      Paint()..color = accentColor.withAlpha((255 * dot).round()),
     );
   }
 
