@@ -55,8 +55,11 @@ class HomeScreen extends StatelessWidget {
               Space.screenH, Space.s, Space.s, 0),
           child: Row(
             children: [
-              Text('CamLink', style: context.text.titleMedium),
-              const Spacer(),
+              Expanded(
+                child: Text('CamLink',
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleMedium),
+              ),
               Stack(
                 children: [
                   ClIconButton(

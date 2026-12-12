@@ -65,8 +65,9 @@ class _ShellBody extends StatelessWidget {
         ),
         child: SafeArea(
           top: false,
-          child: SizedBox(
-            height: 64,
+          child: ConstrainedBox(
+            // Grows with large font scales instead of clipping the labels.
+            constraints: const BoxConstraints(minHeight: 64),
             child: Row(
               children: [
                 for (var i = 0; i < _items.length; i++)

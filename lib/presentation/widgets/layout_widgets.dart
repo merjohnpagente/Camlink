@@ -187,8 +187,22 @@ class InfoRow extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: c.textSecondary),
           const SizedBox(width: Space.m),
-          Expanded(child: Text(label, style: context.text.bodySmall)),
-          Text(value, style: context.text.bodyMedium),
+          Expanded(
+            // Wrap keeps label left / value right on one line, and lets a long
+            // value (email, stream stats) fall to the next line instead of
+            // overflowing on narrow screens or large text.
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: Space.m,
+              children: [
+                Text(label, style: context.text.bodySmall),
+                Text(value,
+                    textAlign: TextAlign.right,
+                    style: context.text.bodyMedium),
+              ],
+            ),
+          ),
         ],
       ),
     );

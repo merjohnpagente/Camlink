@@ -75,54 +75,56 @@ class _PairingScreenState extends State<PairingScreen> {
       );
     } else if (mode.incomingRequest != null) {
       final r = mode.incomingRequest!;
-      body = Padding(
-        padding: const EdgeInsets.all(Space.screenH),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Allow this viewer?', style: context.text.headlineMedium),
-            const SizedBox(height: Space.s),
-            Text(
-              '${r.viewerName ?? 'A viewer'} scanned your code and wants to watch and listen to "${r.cameraName}".',
-              style: context.text.bodyMedium
-                  ?.copyWith(color: c.textSecondary),
-            ),
-            const SizedBox(height: Space.xxl),
-            Container(
-              padding: const EdgeInsets.all(Space.l),
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: Corners.rm,
-                border: Border.all(color: c.divider),
+      body = Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(Space.screenH),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Allow this viewer?', style: context.text.headlineMedium),
+              const SizedBox(height: Space.s),
+              Text(
+                '${r.viewerName ?? 'A viewer'} scanned your code and wants to watch and listen to "${r.cameraName}".',
+                style: context.text.bodyMedium
+                    ?.copyWith(color: c.textSecondary),
               ),
-              child: Row(
-                children: [
-                  Avatar(
-                      initials: (r.viewerName ?? '?').isEmpty
-                          ? '?'
-                          : (r.viewerName ?? '?')[0].toUpperCase()),
-                  const SizedBox(width: Space.m),
-                  Expanded(
-                    child: Text(r.viewerName ?? 'Unknown viewer',
-                        style: context.text.titleSmall),
-                  ),
-                ],
+              const SizedBox(height: Space.xxl),
+              Container(
+                padding: const EdgeInsets.all(Space.l),
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  borderRadius: Corners.rm,
+                  border: Border.all(color: c.divider),
+                ),
+                child: Row(
+                  children: [
+                    Avatar(
+                        initials: (r.viewerName ?? '?').isEmpty
+                            ? '?'
+                            : (r.viewerName ?? '?')[0].toUpperCase()),
+                    const SizedBox(width: Space.m),
+                    Expanded(
+                      child: Text(r.viewerName ?? 'Unknown viewer',
+                          style: context.text.titleSmall),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: Space.xxl),
-            ClButton(
-              label: 'Approve',
-              loading: mode.pairingBusy,
-              onPressed: mode.approveRequest,
-            ),
-            const SizedBox(height: Space.m),
-            ClButton(
-              label: 'Decline',
-              kind: ClButtonKind.secondary,
-              onPressed: mode.pairingBusy ? null : mode.rejectRequest,
-            ),
-          ],
+              const SizedBox(height: Space.xxl),
+              ClButton(
+                label: 'Approve',
+                loading: mode.pairingBusy,
+                onPressed: mode.approveRequest,
+              ),
+              const SizedBox(height: Space.m),
+              ClButton(
+                label: 'Decline',
+                kind: ClButtonKind.secondary,
+                onPressed: mode.pairingBusy ? null : mode.rejectRequest,
+              ),
+            ],
+          ),
         ),
       );
     } else {

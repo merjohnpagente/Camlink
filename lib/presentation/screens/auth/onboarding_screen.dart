@@ -60,8 +60,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Space.screenH, Space.s, Space.s, 0),
               child: Row(
                 children: [
-                  Text('CamLink', style: context.text.titleMedium),
-                  const Spacer(),
+                  Expanded(
+                    child: Text('CamLink',
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleMedium),
+                  ),
                   if (!_last)
                     ClButton(
                       label: 'Skip',
@@ -79,30 +82,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPageChanged: (i) => setState(() => _index = i),
                 itemBuilder: (_, i) {
                   final p = _pages[i];
-                  return Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: Space.screenH),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: c.surface,
-                            borderRadius: Corners.rl,
-                            border: Border.all(color: c.divider),
-                          ),
-                          child: Icon(p.icon, size: 28, color: c.accent),
+                  return LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: Space.screenH),
+                      child: ConstrainedBox(
+                        constraints:
+                            BoxConstraints(minHeight: constraints.maxHeight),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                color: c.surface,
+                                borderRadius: Corners.rl,
+                                border: Border.all(color: c.divider),
+                              ),
+                              child: Icon(p.icon, size: 28, color: c.accent),
+                            ),
+                            const SizedBox(height: Space.huge),
+                            Text(p.title, style: context.text.displayLarge),
+                            const SizedBox(height: Space.l),
+                            Text(p.body,
+                                style: context.text.bodyLarge
+                                    ?.copyWith(color: c.textSecondary)),
+                          ],
                         ),
-                        const SizedBox(height: Space.huge),
-                        Text(p.title, style: context.text.displayLarge),
-                        const SizedBox(height: Space.l),
-                        Text(p.body,
-                            style: context.text.bodyLarge
-                                ?.copyWith(color: c.textSecondary)),
-                      ],
+                      ),
                     ),
                   );
                 },
