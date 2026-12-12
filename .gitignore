@@ -30,3 +30,6 @@ key.properties
 .vscode/
 *.iml
 .DS_Store
+
+# Local TURN config holds the real password
+deploy/coturn/turnserver.local.conf
