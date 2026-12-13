@@ -1,0 +1,31 @@
+[
+ {
+  "prompt": "CamLink landing page",
+  "shape": "Conversational FAQ",
+  "theme": "Console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "Banner",
+  "nav": "floating pill",
+  "footer": "statement",
+  "imagery": "the product built, one library photograph (duotone)",
+  "photos": [
+   "hallway-to-nowhere-3098664168"
+  ],
+  "entry": "landing page for CamLink in landing/",
+  "fingerprint": "conversational-faq/console/banner/floating-pill/statement/product-built",
+  "sections": [
+   "hero",
+   "pairing",
+   "watching",
+   "privacy",
+   "changes",
+   "platforms",
+   "close",
+   "footer"
+  ],
+  "signature": "the viewer controls acting on the camera phone",
+  "waived": [],
+  "date": "2026-12-13",
+  "mode": "build"
+ }
+]
